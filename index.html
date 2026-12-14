@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="description"
-    content="PRISM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
+    content="CHBM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
   <meta name="keywords" content="Human-AI Collaboration, Human Behavior Model, Contrastive Learning, Diffusion Policy">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Learning Controllable Human Behavior Models for Human-AI Collaboration</title>
@@ -13,16 +13,16 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Learning Controllable Human Behavior Models for Human-AI Collaboration">
   <meta property="og:description"
-    content="PRISM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
-  <meta property="og:url" content="https://live-robotics-uva.github.io/prism_controllable_human_behaviors/">
+    content="CHBM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
+  <meta property="og:url" content="https://live-robotics-uva.github.io/CHBM/">
   <meta property="og:image"
-    content="https://live-robotics-uva.github.io/prism_controllable_human_behaviors/static/images/intro.png">
+    content="https://live-robotics-uva.github.io/CHBM/static/images/intro.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Learning Controllable Human Behavior Models for Human-AI Collaboration">
   <meta name="twitter:description"
-    content="PRISM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
+    content="CHBM learns a behavior latent space with a contrastive VAE and controls the behavior distribution at rollout, so an AI agent trains with both common and uncommon human behaviors.">
   <meta name="twitter:image"
-    content="https://live-robotics-uva.github.io/prism_controllable_human_behaviors/static/images/intro.png">
+    content="https://live-robotics-uva.github.io/CHBM/static/images/intro.png">
 
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
@@ -50,6 +50,8 @@
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">Learning Controllable Human Behavior Models for Human-AI
               Collaboration</h1>
+
+            <div class="is-size-5 publication-venue" style="margin: 0 auto 0.8rem;">AAAI 2027</div>
 
             <div class="is-size-5 publication-authors">
               <span class="author-block">
@@ -102,12 +104,12 @@
             </div>
 
             <figure class="fig">
-              <img src="./static/images/intro.png" alt="Overview of PRISM." />
+              <img src="./static/images/intro.png" alt="Overview of CHBM." />
               <figcaption>
                 A human behavior model should be controllable, not just expressive. <b>(a)</b> Human data is
                 imbalanced, and common behaviors appear far more often than uncommon ones. <b>(b)</b> A uni-modal
                 partner model reproduces only the most common behavior. <b>(c)</b> A multi-modal partner model covers
-                more behaviors, but still samples them at the dataset frequency. <b>(d)</b> PRISM learns behavior
+                more behaviors, but still samples them at the dataset frequency. <b>(d)</b> CHBM learns behavior
                 latents and controls the behavior distribution at rollout, so the AI agent meets both common and
                 uncommon behaviors.
               </figcaption>
@@ -131,14 +133,14 @@
               with models of human behavior trained on demonstrations. However, such partner models inherit the
               behavior-frequency bias of the dataset, so rare but valid behaviors almost never appear. We argue that a
               partner behavior model should be controllable, so that its behavior distribution can be chosen at rollout
-              time. We introduce <i>PRISM</i>, a controllable partner model that separates the behaviors mixed together
-              in unlabeled demonstrations. PRISM learns a behavior latent space with a contrastive variational
+              time. We introduce a controllable human behavior model (<i>CHBM</i>) that separates the behaviors mixed
+              together in unlabeled demonstrations. CHBM learns a behavior latent space with a contrastive variational
               autoencoder, treating action chunks that start from similar states but move toward different goals as
               different behaviors. It then conditions a diffusion policy, chosen for its ability to model multi-modal
               distributions, on the learned behavior latents. At rollout, we control the behavior distribution, so the
-              AI agent learns to cooperate with common and uncommon behaviors. Experiments in Overcooked-AI and Moving
-              Out, and a human study, show that PRISM covers behaviors more evenly and improves collaboration with
-              unseen partners and real humans.
+              AI agent learns to cooperate with common and uncommon behaviors. Experiments in the Overcooked-AI and
+              Moving Out environments, together with a human study, show that CHBM covers behaviors more evenly and
+              improves collaboration with unseen partners and with real humans.
             </p>
           </div>
         </div>
@@ -174,7 +176,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-full">
-          <h2 class="title is-3 has-text-centered">PRISM</h2>
+          <h2 class="title is-3 has-text-centered">CHBM</h2>
           <div class="prose">
             <h3 class="title is-4 has-text-left">Learning what a behavior is</h3>
             <p style="text-align: left; margin-bottom: 2rem;">
@@ -231,10 +233,10 @@
             <img src="./static/images/results_ai_ai.png" alt="Collaboration results." />
           </figure>
           <p class="prose" style="text-align: left; margin-top: 1.5rem;">
-            We split the human demonstrations into two halves. The agent trains with a partner model built on one half,
-            which shows the common behaviors, and is evaluated with a held-out proxy built on the other half, which
-            shows uncommon behaviors it never saw. With common behaviors, PRISM is best or tied on most maps. With
-            uncommon behaviors the gap becomes large, and PRISM roughly doubles the best baseline on the two hardest
+            We split the human demonstrations into two halves. The agent trains with a human partner built on one half,
+            the seen partner. It is also evaluated with a held-out human proxy built on the other half, the unseen
+            partner, whose behaviors it never saw. With the seen partner, CHBM is best or tied on most maps. With the
+            unseen partner the gap becomes large, and CHBM roughly doubles the best baseline on the two hardest
             Overcooked-AI layouts and on two of the three Moving Out maps.
           </p>
         </div>
@@ -252,7 +254,7 @@
           <h3 class="title is-4 has-text-left">Overcooked-AI</h3>
           <p class="lead" style="text-align: left; margin-bottom: 1.5rem;">
             Asymmetric Advantages. Each row is one trained AI agent, and each column is one partner it plays with. In
-            the two human-proxy columns, the <b style="color: #2e7d32;">green chef</b> is the human proxy and the
+            the last two columns, the <b style="color: #2e7d32;">green chef</b> is the human behavior model and the
             <b style="color: #1565c0;">blue chef</b> is the trained AI agent. The number under each video is that
             episode's return.
           </p>
@@ -263,8 +265,8 @@
 
               <div></div>
               <div class="head">Play with itself</div>
-              <div class="head">Play with human proxy<span>(common)</span></div>
-              <div class="head">Play with human proxy<span>(uncommon)</span></div>
+              <div class="head">Play with human partner<span>(seen)</span></div>
+              <div class="head">Play with human proxy<span>(unseen)</span></div>
 
               <div class="row-label">CoMeDi</div>
               <div class="vcell">
@@ -312,24 +314,24 @@
                 <p class="score">reward 80</p>
               </div>
 
-              <div class="row-label ours">PRISM (Ours)</div>
+              <div class="row-label ours">CHBM (Ours)</div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/overcooked/03_reward280_blue-PRISM_green-PRISM.mp4"
+                  <source src="./static/videos/overcooked/03_reward280_blue-CHBM_green-CHBM.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">reward 280</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/overcooked/02_reward280_blue-PRISM_green-human-common.mp4"
+                  <source src="./static/videos/overcooked/02_reward280_blue-CHBM_green-human-common.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">reward 280</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/overcooked/04_reward220_blue-PRISM_green-human-uncommon.mp4"
+                  <source src="./static/videos/overcooked/04_reward220_blue-CHBM_green-human-uncommon.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">reward 220</p>
@@ -339,8 +341,8 @@
 
           <p class="prose" style="text-align: left; margin-top: 1.5rem; margin-bottom: 3.5rem;">
             Playing with itself only measures whether an agent can run the task with a copy of its own conventions, and
-            the baselines score well there. What matters is the two human-proxy columns, where PRISM keeps its score
-            while the baselines drop.
+            the baselines score well there. What matters is the last two columns, where CHBM keeps its score while the
+            baselines drop.
           </p>
 
           <h3 class="title is-4 has-text-left">Moving Out</h3>
@@ -357,8 +359,8 @@
 
               <div></div>
               <div class="head">Play with itself</div>
-              <div class="head">Play with human proxy<span>(common)</span></div>
-              <div class="head">Play with human proxy<span>(uncommon)</span></div>
+              <div class="head">Play with human partner<span>(seen)</span></div>
+              <div class="head">Play with human proxy<span>(unseen)</span></div>
 
               <div class="row-label">GAMMA</div>
               <div class="vcell">
@@ -383,24 +385,24 @@
                 <p class="score">score 0.00</p>
               </div>
 
-              <div class="row-label ours">PRISM (Ours)</div>
+              <div class="row-label ours">CHBM (Ours)</div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/four_corners/05_score0.50_blue-prism_prism.mp4"
+                  <source src="./static/videos/movingout/four_corners/05_score0.50_blue-CHBM_CHBM.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 0.50</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/four_corners/05_score0.50_blue-prism_common.mp4"
+                  <source src="./static/videos/movingout/four_corners/05_score0.50_blue-CHBM_common.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 0.50</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/four_corners/06_score0.25_blue-prism_uncommon.mp4"
+                  <source src="./static/videos/movingout/four_corners/06_score0.25_blue-CHBM_uncommon.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 0.25</p>
@@ -415,8 +417,8 @@
 
               <div></div>
               <div class="head">Play with itself</div>
-              <div class="head">Play with human proxy<span>(common)</span></div>
-              <div class="head">Play with human proxy<span>(uncommon)</span></div>
+              <div class="head">Play with human partner<span>(seen)</span></div>
+              <div class="head">Play with human proxy<span>(unseen)</span></div>
 
               <div class="row-label">GAMMA</div>
               <div class="vcell">
@@ -441,24 +443,24 @@
                 <p class="score">score 0.00</p>
               </div>
 
-              <div class="row-label ours">PRISM (Ours)</div>
+              <div class="row-label ours">CHBM (Ours)</div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/sequential_rotations/02_score1.00_blue-prism_red-prism.mp4"
+                  <source src="./static/videos/movingout/sequential_rotations/02_score1.00_blue-CHBM_red-CHBM.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 1.00</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/sequential_rotations/01_score1.00_blue-prism_red-common.mp4"
+                  <source src="./static/videos/movingout/sequential_rotations/01_score1.00_blue-CHBM_red-common.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 1.00</p>
               </div>
               <div class="vcell ours">
                 <video autoplay loop muted playsinline preload="auto">
-                  <source src="./static/videos/movingout/sequential_rotations/00_score1.00_blue-prism_red-uncommon.mp4"
+                  <source src="./static/videos/movingout/sequential_rotations/00_score1.00_blue-CHBM_red-uncommon.mp4"
                     type="video/mp4">
                 </video>
                 <p class="score">score 1.00</p>
@@ -467,9 +469,9 @@
           </div>
 
           <p class="prose" style="text-align: left; margin-top: 1.5rem;">
-            Playing with itself, GAMMA scores at least as well as PRISM. With the proxies the ordering flips. PRISM
-            delivers more on both maps, and on Sequential Rotations it delivers everything with both proxies while
-            GAMMA delivers nothing.
+            Playing with itself, GAMMA scores at least as well as CHBM. With the seen and unseen partners the ordering
+            flips. CHBM delivers more on both maps, and on Sequential Rotations it delivers everything with both
+            partners while GAMMA delivers nothing.
           </p>
         </div>
       </div>
@@ -480,12 +482,11 @@
   <section class="section alt" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title is-3 has-text-centered">BibTeX</h2>
-      <!-- TODO: fill in the arXiv eprint id once the preprint is posted. -->
-      <pre><code>@article{kang2026prism,
+      <pre><code>@inproceedings{kang2027chbm,
   title={Learning Controllable Human Behavior Models for Human-AI Collaboration},
   author={Kang, Xuhui and Zhuang, Yan and Wang, Yuyan and Ping, Yi and Kuo, Yen-Ling},
-  journal={arXiv preprint arXiv:XXXX.XXXXX},
-  year={2026}
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
 }</code></pre>
     </div>
   </section>
