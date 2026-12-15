@@ -132,15 +132,15 @@
               appear only rarely. Since training with real humans in the loop is slow and costly, agents learn instead
               with models of human behavior trained on demonstrations. However, such partner models inherit the
               behavior-frequency bias of the dataset, so rare but valid behaviors almost never appear. We argue that a
-              partner behavior model should be controllable, so that its behavior distribution can be chosen at rollout
-              time. We introduce a controllable human behavior model (<i>CHBM</i>) that separates the behaviors mixed
+              partner behavior model should be controllable, so that its behavior distribution can be chosen during the
+              rollouts that train the AI agent. We introduce a controllable human behavior model (<i>CHBM</i>) that separates the behaviors mixed
               together in unlabeled demonstrations. CHBM learns a behavior latent space with a contrastive variational
               autoencoder, treating action chunks that start from similar states but move toward different goals as
               different behaviors. It then conditions a diffusion policy, chosen for its ability to model multi-modal
-              distributions, on the learned behavior latents. At rollout, we control the behavior distribution, so the
+              distributions, on the learned behavior latents. In these training rollouts, we control the behavior distribution, so the
               AI agent learns to cooperate with common and uncommon behaviors. Experiments in the Overcooked-AI and
               Moving Out environments, together with a human study, show that CHBM covers behaviors more evenly and
-              improves collaboration with unseen partners and with real humans.
+              that agents trained with it collaborate better with unseen partners and with real humans.
             </p>
           </div>
         </div>
